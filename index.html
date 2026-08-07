@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <base href="/qingban-3/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>青伴课堂 · 985/211名校大学生陪伴孩子稳步成长</title>
@@ -51,6 +50,20 @@ section { padding: 80px 16px; }
 .hero .btn-primary:hover { background: #43A047; }
 .hero .btn-secondary { padding: 14px 36px; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color 0.2s; }
 .hero .btn-secondary:hover { border-color: rgba(255,255,255,0.6); }
+
+/* Diagnostic Button */
+.btn-diagnostic { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 50px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.25s; position: relative; overflow: hidden; }
+.btn-diagnostic:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+.diag-ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #66BB6A; flex-shrink: 0; position: relative; animation: diagRingPulse 2s infinite; }
+.diag-ring::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: #66BB6A; }
+@keyframes diagRingPulse { 0%,100%{box-shadow:0 0 0 0 rgba(102,187,106,0.5)} 50%{box-shadow:0 0 0 8px rgba(102,187,106,0)} }
+.diag-label { display: flex; align-items: center; gap: 4px; }
+.diag-free { font-size: 0.75rem; font-weight: 400; opacity: 0.8; color: #66BB6A; }
+.diag-arrow { font-size: 1.1rem; transition: transform 0.25s; }
+.btn-diagnostic:hover .diag-arrow { transform: translateX(3px); }
+
+
+
 
 /* Stats */
 .stats { background: var(--bg2); border-bottom: 1px solid var(--rule); }
@@ -184,9 +197,16 @@ section { padding: 80px 16px; }
     <div class="hero-btns">
       <button class="btn-primary" onclick="openConsult()">免费咨询</button>
       <a href="#teachers" class="btn-secondary">查看师资</a>
+      <a href="https://oplw2lqe.jsjform.com/f/TQFdVE" target="_blank" class="btn-diagnostic">
+      <span class="diag-ring"></span>
+      <span class="diag-label">学习诊断<span class="diag-free">（限时免费）</span></span>
+      <span class="diag-arrow">→</span>
+    </a>
     </div>
   </div>
 </section>
+
+
 
 <section class="stats">
   <div class="container">
@@ -296,6 +316,15 @@ section { padding: 80px 16px; }
   <button class="tc-consult-btn" onclick="openConsult('姜燕')">咨询姜燕老师</button>
 </div>
 <div class="teacher-card">
+  <div class="tc-avatar">邹</div>
+  <div class="tc-name">邹沐</div>
+  <div class="tc-school">中国政法大学 · 汉语言文学</div>
+  <div class="tc-score">高考总分 <strong>628</strong> 分 · 英语139</div>
+  <p class="tc-intro">英语学科实力过硬，稳居第一，对英语学习有个人方法及经验积累。个人性格开朗，授课风格可轻松风趣可严肃紧张。具备耐心与热情，…</p>
+  <div class="tc-tags"><span class="tc-subject">英语 语文</span><span class="tc-grade">3-4-9年级</span></div>
+  <button class="tc-consult-btn" onclick="openConsult('邹沐')">咨询邹沐老师</button>
+</div>
+<div class="teacher-card">
   <div class="tc-avatar">马</div>
   <div class="tc-name">马心玉</div>
   <div class="tc-school">华东师范大学 · 马克思主义理论</div>
@@ -312,17 +341,8 @@ section { padding: 80px 16px; }
   <p class="tc-intro">本人从事家教辅导，教学风格温柔有耐心，善于站在学生角度理解学习难点。教学理念：先抓基础，再练技巧，条理清晰，重视学习思维…</p>
   <div class="tc-tags"><span class="tc-subject">英语 数学 物理 化学</span><span class="tc-grade">3-4-9年级</span></div>
   <button class="tc-consult-btn" onclick="openConsult('石泽熙')">咨询石泽熙老师</button>
-</div>
-<div class="teacher-card">
-  <div class="tc-avatar">张</div>
-  <div class="tc-name">张馨文</div>
-  <div class="tc-school">辽宁大学 · 汉语言文学</div>
-  <div class="tc-score">高考总分 <strong>608</strong> 分 · 英语119</div>
-  <p class="tc-intro">我性格开朗友善，善于沟通共情，对待学生细心有耐心。教学上不会照搬课本硬灌输，习惯梳理清晰的知识框架，节奏松紧适中，兼顾夯…</p>
-  <div class="tc-tags"><span class="tc-subject">英语 数学 语文 政治 历史 地理</span><span class="tc-grade">5-6-8年级</span></div>
-  <button class="tc-consult-btn" onclick="openConsult('张馨文')">咨询张馨文老师</button>
 </div></div>
-    <div class="view-all"><a href="all-teachers.html" class="view-all-btn">查看全部 19 位优秀师资 →</a></div>
+    <div class="view-all"><a href="all-teachers.html" class="view-all-btn">查看全部 20 位优秀师资 →</a></div>
   </div>
 </section>
 
